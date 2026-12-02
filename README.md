@@ -16,3 +16,4 @@ chmod +x setup.sh
 ## Tools installation
 
 - `ansible-playbook base.yml` — Configures macOS settings and installs everyday applications.
+- `ansible-playbook apps.yml` — Installs specific applications.
