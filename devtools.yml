@@ -1,0 +1,53 @@
+---
+- name: Configure devtools
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  become: false
+
+  tasks:
+    - name: Install CLI tools via Homebrew
+      community.general.homebrew:
+        name:
+          - git
+          - jq
+          - lazygit
+          - mise
+          - stow
+          - tmux
+        state: present
+
+    - name: Install applications via Homebrew Cask
+      community.general.homebrew_cask:
+        name:
+          - 1password-cli
+          - orbstack
+          - tableplus
+        state: present
+
+    - name: Check if dotfiles directory exists
+      ansible.builtin.stat:
+        path: "~/dotfiles"
+      register: dotfiles
+
+    - name: Setup dotfiles
+      when: not dotfiles.stat.exists
+      block:
+        - name: Clone dotfiles
+          ansible.builtin.git:
+            repo: https://github.com/memsbdm/dotfiles.git
+            dest: "~/dotfiles"
+            depth: 1
+
+        - name: Move files directory to Downloads
+          ansible.builtin.command: mv ~/dotfiles/files ~/Downloads/
+          args:
+            creates: "~/Downloads/files"
+
+        - name: Mirror dev dotfiles using stow
+          ansible.builtin.command: stow dev
+          args:
+            chdir: "~/dotfiles"
+
+- ansible.builtin.import_playbook: roles/nvim/nvim.yml
+- ansible.builtin.import_playbook: roles/wezterm/wezterm.yml

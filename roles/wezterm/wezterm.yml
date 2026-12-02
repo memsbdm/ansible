@@ -1,0 +1,45 @@
+---
+- name: Setup WezTerm
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Install WezTerm and Meslo Nerd Font
+      community.general.homebrew_cask:
+        name:
+          - wezterm
+          - font-meslo-lg-nerd-font
+        state: present
+
+    - name: Install Oh My Zsh
+      ansible.builtin.shell: |
+        sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+      environment:
+        RUNZSH: "no"
+        CHSH: "no"
+        KEEP_ZSHRC: "yes"
+      args:
+        executable: /bin/bash
+        creates: "~/.oh-my-zsh"
+
+    - name: Install Powerlevel10k theme
+      ansible.builtin.git:
+        repo: https://github.com/romkatv/powerlevel10k.git
+        dest: "~/.oh-my-zsh/custom/themes/powerlevel10k"
+        depth: 1
+        update: false
+
+    - name: Clone zsh-autosuggestions plugin
+      ansible.builtin.git:
+        repo: https://github.com/zsh-users/zsh-autosuggestions
+        dest: "~/.oh-my-zsh/custom/plugins/zsh-autosuggestions"
+        depth: 1
+        update: false
+
+    - name: Clone zsh-syntax-highlighting plugin
+      ansible.builtin.git:
+        repo: https://github.com/zsh-users/zsh-syntax-highlighting.git
+        dest: "~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting"
+        depth: 1
+        update: false
