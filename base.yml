@@ -1,0 +1,28 @@
+---
+- name: Configure macOS
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  become: false
+
+  tasks:
+    - name: Install macOS applications via Homebrew Cask
+      community.general.homebrew_cask:
+        name:
+          - appcleaner
+          - keka
+          - monitorcontrol
+          - raycast
+          - vlc
+        state: present
+
+    - name: Remove Dock autohide delay
+      ansible.builtin.command: defaults write com.apple.dock autohide-delay -float 0
+
+    - name: Set Dock autohide animation speed
+      ansible.builtin.command: defaults write com.apple.dock autohide-time-modifier -float 0.4
+
+    - name: Restart Dock
+      ansible.builtin.command: killall Dock
+
+- ansible.builtin.import_playbook: roles/aerospace/aerospace.yml

@@ -12,3 +12,7 @@ chmod +x setup.sh
 - Installing **Xcode Command Line Tools** `xcode-select --install`
 - Installing **Homebrew** `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
 - Installing **Ansible** `brew install ansible`
+
+## Tools installation
+
+- `ansible-playbook base.yml` — Configures macOS settings and installs everyday applications.

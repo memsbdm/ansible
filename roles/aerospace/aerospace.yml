@@ -1,0 +1,33 @@
+---
+- name: Setup AeroSpace
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  become: false
+
+  tasks:
+    - name: Install AeroSpace via Homebrew Cask
+      community.general.homebrew_cask:
+        name: nikitabobko/tap/aerospace
+        state: present
+
+    - name: Check if dotfiles directory exists
+      ansible.builtin.stat:
+        path: "~/dotfiles"
+      register: dotfiles
+
+    - name: Setup AeroSpace configuration
+      when: not dotfiles.stat.exists
+      block:
+        - name: Clone dotfiles
+          ansible.builtin.git:
+            repo: https://github.com/memsbdm/dotfiles.git
+            dest: "~/dotfiles"
+            depth: 1
+
+        - name: Copy AeroSpace config file
+          ansible.builtin.copy:
+            src: "~/dotfiles/base/.aerospace.toml"
+            dest: "~/.aerospace.toml"
+            remote_src: true
+            mode: "0644"
