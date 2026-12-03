@@ -45,8 +45,16 @@
           args:
             creates: "~/Downloads/files"
 
+        - name: Delete existing zsh config files
+          ansible.builtin.file:
+            path: "~/{{ item }}"
+            state: absent
+          loop:
+            - .zprofile
+            - .zshrc
+
         - name: Mirror dev dotfiles using stow
-          ansible.builtin.command: stow dev
+          ansible.builtin.command: stow -d ~/dotfiles -t ~ dev
           args:
             chdir: "~/dotfiles"
 
