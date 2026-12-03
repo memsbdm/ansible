@@ -9,6 +9,7 @@
     - name: Install CLI tools via Homebrew
       community.general.homebrew:
         name:
+          - gh
           - git
           - jq
           - lazygit

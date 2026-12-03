@@ -11,7 +11,9 @@
         name:
           - 1password
           - discord
+          - logi-options+
           - superwhisper
+          - visual-studio-code
           - whatsapp
         state: present
 
